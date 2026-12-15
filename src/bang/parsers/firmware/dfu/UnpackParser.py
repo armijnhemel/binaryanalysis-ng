@@ -26,7 +26,7 @@ from kaitaistruct import ValidationFailedError
 from . import dfu
 
 
-class DfuUnpackParser(UnpackParser):
+class DfuseUnpackParser(UnpackParser):
     extensions = []
     signatures = [
         (0, b'DfuSe')
@@ -44,7 +44,7 @@ class DfuUnpackParser(UnpackParser):
         for target in self.data.dfuse.targets:
             out_labels = []
             if target.name == '':
-                target_name = pathlib.Path("unpacked-from-dfu-%d" % target_counter)
+                target_name = pathlib.Path("unpacked-from-dfuse-%d" % target_counter)
             else:
                 target_name = pathlib.Path(target.name)
 
@@ -55,7 +55,7 @@ class DfuUnpackParser(UnpackParser):
                 yield unpacked_md
             target_counter += 1
 
-    labels = ['dfu', 'firmware']
+    labels = ['dfu', 'dfuse', 'firmware']
 
     @property
     def metadata(self):
