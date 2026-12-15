@@ -41,7 +41,7 @@ class DfuUnpackParser(UnpackParser):
 
     def unpack(self, meta_directory):
         target_counter = 1
-        for target in self.data.targets:
+        for target in self.data.dfuse.targets:
             out_labels = []
             if target.name == '':
                 target_name = pathlib.Path("unpacked-from-dfu-%d" % target_counter)
@@ -61,8 +61,8 @@ class DfuUnpackParser(UnpackParser):
     def metadata(self):
         metadata = {
             'hardware' : {
-                'product_id': self.data.product,
-                'vendor_id': self.data.vendor
+                'product_id': self.data.suffix.product_id,
+                'vendor_id': self.data.suffix.vendor_id
             }
         }
         return metadata
